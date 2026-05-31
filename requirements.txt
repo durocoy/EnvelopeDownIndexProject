@@ -1,0 +1,10 @@
+finance-datareader
+matplotlib
+numpy
+pandas
+pyarrow
+python-dotenv
+requests
+tqdm
+yfinance
+

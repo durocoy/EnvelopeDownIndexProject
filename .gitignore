@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.DS_Store
+
+# Local market data and generated outputs
+cache_5min/
+market_data/
+*.parquet
+backtest_*.csv
+backtest_*.txt
+backtest_result*.csv
+backtest_summary*.txt
