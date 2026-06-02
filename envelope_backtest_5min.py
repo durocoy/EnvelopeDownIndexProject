@@ -56,8 +56,9 @@ TODAY     = datetime.today()
 END_DATE  = TODAY.strftime('%Y%m%d')
 # ★ 실제 5분봉 제공 기간 약 3개월 (65거래일)
 CUTOFF_DT = TODAY - timedelta(days=95)
-CACHE_DIR = Path("./cache_5min")
-CACHE_DIR.mkdir(exist_ok=True)
+CACHE_DIR = Path("market_data/cache_5min")
+RESULTS_DIR = Path("results/backtests")
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def to_int(v) -> int:
@@ -473,13 +474,16 @@ def main():
     log("  ⚠  손실 WORST 10")
     log(res.nsmallest(10, "return_pct")[cols].to_string(index=False))
 
-    res.to_csv("backtest_5min_result.csv",   index=False, encoding="utf-8-sig")
-    with open("backtest_5min_summary.txt", "w", encoding="utf-8") as f:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    result_path = RESULTS_DIR / "backtest_5min_result.csv"
+    summary_path = RESULTS_DIR / "backtest_5min_summary.txt"
+    res.to_csv(result_path, index=False, encoding="utf-8-sig")
+    with open(summary_path, "w", encoding="utf-8") as f:
         f.write(summary)
         f.write("\n\n[ 수익 TOP 10 ]\n" + res.nlargest(10,"return_pct")[cols].to_string(index=False))
         f.write("\n\n[ 손실 WORST 10 ]\n" + res.nsmallest(10,"return_pct")[cols].to_string(index=False))
 
-    log(f"\n  💾 backtest_5min_result.csv ({total}행) / backtest_5min_summary.txt 저장")
+    log(f"\n  💾 {result_path} ({total}행) / {summary_path} 저장")
     log("=" * 66)
 
 

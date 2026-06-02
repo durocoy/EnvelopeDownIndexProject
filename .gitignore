@@ -13,8 +13,8 @@ venv/
 .DS_Store
 
 # Local market data and generated outputs
-cache_5min/
 market_data/
+results/
 *.parquet
 backtest_*.csv
 backtest_*.txt

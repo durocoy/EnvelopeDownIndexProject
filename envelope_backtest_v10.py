@@ -24,6 +24,7 @@ import ssl
 ssl._create_default_https_context = ssl._create_unverified_context
 
 from datetime import datetime, timedelta
+from pathlib import Path
 import time
 import warnings
 
@@ -71,6 +72,7 @@ TODAY      = datetime.today()
 END_DATE   = TODAY.strftime('%Y-%m-%d')
 START_DATE = (TODAY - timedelta(days=365*3 + 90)).strftime('%Y-%m-%d')
 SIG_START  = (TODAY - timedelta(days=365*3)).strftime('%Y-%m-%d')
+RESULTS_DIR = Path("results/backtests")
 
 
 # ──────────────────────────────────────────
@@ -424,13 +426,16 @@ def main():
     print("  ⚠  손실 WORST 10")
     print(worst_losses[cols].to_string(index=False))
 
-    res.to_csv('backtest_result_v10.csv', index=False, encoding='utf-8-sig')
-    with open('backtest_summary_v10.txt', 'w', encoding='utf-8') as f:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    result_path = RESULTS_DIR / 'backtest_result_v10.csv'
+    summary_path = RESULTS_DIR / 'backtest_summary_v10.txt'
+    res.to_csv(result_path, index=False, encoding='utf-8-sig')
+    with open(summary_path, 'w', encoding='utf-8') as f:
         f.write(summary)
         f.write("\n\n[ 수익 TOP 10 ]\n" + res.nlargest(10, 'return_pct')[cols].to_string(index=False))
         f.write("\n\n[ 손실 WORST 10 ]\n" + worst_losses[cols].to_string(index=False))
 
-    print(f"\n  💾 backtest_result_v10.csv ({total}행) / backtest_summary_v10.txt 저장")
+    print(f"\n  💾 {result_path} ({total}행) / {summary_path} 저장")
     print("=" * 66)
 
 
